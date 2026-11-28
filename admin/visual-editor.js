@@ -19,17 +19,18 @@
   function clearSelection(){selected=null;$('selectionLabel').textContent='Nothing selected';$('textEditor').value='';$('imageEditor').value='';enableEditor(false);}
   function bindFrame(){
     try{
+      const win=frame.contentWindow;
       const doc=frame.contentDocument;
-      if(!doc||!doc.documentElement)throw new Error('Page preview unavailable');
-      doc.addEventListener('click',event=>{
+      if(!win||!doc||!doc.documentElement)throw new Error('Page preview unavailable');
+      win.addEventListener('pointerdown',event=>{
         if(previewMode)return;
-        const origin=event.target && event.target.nodeType===Node.TEXT_NODE ? event.target.parentElement : event.target;
+        const origin=event.target && event.target.nodeType===win.Node.TEXT_NODE ? event.target.parentElement : event.target;
         const target=origin && origin.closest ? origin.closest('img, h1, h2, h3, h4, h5, p, a, li, blockquote, figcaption, span') : null;
         if(!target||target===doc.body||target===doc.documentElement||target.closest('script,style,nav,button,header,footer'))return;
         event.preventDefault();
-        event.stopPropagation();
-        if(selected)selected.style.outline='';
+        if(selected)selected.style.outline=selected.dataset.cmsOriginalOutline||'';
         selected=target;
+        if(!selected.dataset.cmsOriginalOutline)selected.dataset.cmsOriginalOutline=selected.style.outline||'';
         selected.style.outline='2px solid #ff6b00';
         $('selectionLabel').textContent=target.tagName.toLowerCase()+(target.className&&typeof target.className==='string'?'.'+target.className.trim().split(/\\s+/).join('.'):'');
         $('textEditor').value=target.tagName==='IMG'?'':target.innerText;
