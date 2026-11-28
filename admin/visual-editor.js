@@ -20,14 +20,19 @@
   function bindFrame(){
     try{
       const doc=frame.contentDocument;
-      if(!doc||!doc.body)throw new Error('Page preview unavailable');
-      doc.body.addEventListener('click',event=>{
+      if(!doc||!doc.documentElement)throw new Error('Page preview unavailable');
+      doc.addEventListener('click',event=>{
         if(previewMode)return;
-        const target=event.target.closest('img, h1, h2, h3, h4, p, a, li, blockquote, figcaption, span');
-        if(!target||target.closest('script,style,nav,button'))return;
-        event.preventDefault();event.stopPropagation();
+        const origin=event.target && event.target.nodeType===Node.TEXT_NODE ? event.target.parentElement : event.target;
+        const target=origin && origin.closest ? origin.closest('img, h1, h2, h3, h4, h5, p, a, li, blockquote, figcaption, span, div, section') : null;
+        if(!target||target===doc.body||target===doc.documentElement||target.closest('script,style,nav,button,header,footer'))return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        if(selected)selected.style.outline='';
         selected=target;
-        $('selectionLabel').textContent=target.tagName.toLowerCase()+(target.className&&typeof target.className==='string'?'.'+target.className.trim().split(/\s+/).join('.'):'');
+        selected.style.outline='2px solid #ff6b00';
+        $('selectionLabel').textContent=target.tagName.toLowerCase()+(target.className&&typeof target.className==='string'?'.'+target.className.trim().split(/\\s+/).join('.'):'');
         $('textEditor').value=target.tagName==='IMG'?'':target.innerText;
         $('imageEditor').value=target.tagName==='IMG'?target.getAttribute('src')||'':'';
         $('fontSize').value=target.style.fontSize||'';
@@ -38,8 +43,10 @@
         $('textEditor').disabled=target.tagName==='IMG';
         $('imageEditor').disabled=target.tagName!=='IMG';
         $('editMode').textContent='Editing '+target.tagName.toLowerCase();
+        state('Element selected');
       },true);
-    }catch(e){state('Preview could not be connected');say('The preview must be opened from clive.ng on the same domain as the CMS.');}
+      state('Preview ready. Click text or an image to select it.');
+    }catch(e){state('Preview could not be connected');say('The preview must be opened from clive.ng on the same domain as the CMS. '+e.message);}
   }
   function loadPage(){clearSelection();dirty=false;$('saveBtn').disabled=true;state('Loading preview');frame.src='/'+pageSelect.value+'?cms-preview='+Date.now();}
   frame.addEventListener('load',()=>{bindFrame();state(token?'Connected':'Preview loaded')});
