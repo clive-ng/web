@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Clive.Ng | Visual Editor</title>
+<link rel="stylesheet" href="visual-editor.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">clive.ng <span>studio CMS</span></a>
+  <div class="top-actions">
+    <span id="saveState" class="state">Not connected</span>
+    <button id="previewBtn" class="button subtle">Preview</button>
+    <button id="saveBtn" class="button primary" disabled>Save draft to GitHub</button>
+  </div>
+</header>
+<div class="workspace">
+  <aside class="sidebar">
+    <section class="panel">
+      <p class="eyebrow">Pages</p>
+      <select id="pageSelect" aria-label="Choose page">
+        <option value="index.html">Home</option>
+        <option value="research.html">Research</option>
+        <option value="design.html">Design</option>
+        <option value="teaching.html">Teaching</option>
+        <option value="playground.html">Playground</option>
+      </select>
+      <p class="hint">Choose a page, then select text or an image in the preview to edit it.</p>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Selected element</p>
+      <div id="selectionLabel" class="selection-label">Nothing selected</div>
+      <label for="textEditor">Text content</label>
+      <textarea id="textEditor" rows="5" placeholder="Select a text element in the preview…" disabled></textarea>
+      <label for="imageEditor">Image address</label>
+      <input id="imageEditor" type="url" placeholder="Select an image in the preview…" disabled>
+      <button id="applyContent" class="button full" disabled>Apply content</button>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Appearance</p>
+      <label for="fontSize">Font size</label>
+      <input id="fontSize" type="text" placeholder="e.g. 24px" disabled>
+      <label for="textColour">Text colour</label>
+      <input id="textColour" type="text" placeholder="e.g. #222222" disabled>
+      <label for="backgroundColour">Background colour</label>
+      <input id="backgroundColour" type="text" placeholder="e.g. #ffffff" disabled>
+      <label for="spacing">Bottom spacing</label>
+      <input id="spacing" type="text" placeholder="e.g. 24px" disabled>
+      <button id="applyStyle" class="button full" disabled>Apply appearance</button>
+      <p class="hint">Appearance controls apply to the selected element. Existing site CSS remains in place.</p>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">GitHub connection</p>
+      <label for="token">Personal access token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+      <button id="connectBtn" class="button full">Connect to GitHub</button>
+      <p class="hint">For this development build, enter a GitHub token with Contents read and write access to clive-ng/web. It is kept in this browser tab only and is not saved to the repository. Never share the token.</p>
+    </section>
+  </aside>
+  <main class="canvas">
+    <div class="canvas-head"><span>Live page preview</span><span id="editMode">Select an item to edit</span></div>
+    <iframe id="pageFrame" title="Website page preview"></iframe>
+  </main>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+<script src="visual-editor.js"></script>
+</body>
+</html>
