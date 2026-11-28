@@ -528,3 +528,12 @@ cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
     transform: rotate(360deg);
   }
 }
+
+/* Teaching layout: remove top margins without changing bottom spacing */
+.slide-content {
+  margin-top: 0 !important;
+}
+
+.slide-content * {
+  margin-top: 0 !important;
+}

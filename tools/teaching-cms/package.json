@@ -1,0 +1,23 @@
+{
+  "name": "clive-ng-teaching-cms",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline desktop editor for the Teaching page on clive.ng",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "web:dev": "vite --host 127.0.0.1 --port 1420",
+    "web:build": "vite build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.5.0",
+    "@tauri-apps/plugin-dialog": "^2.2.0",
+    "@tauri-apps/plugin-fs": "^2.2.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0",
+    "vite": "^6.3.5"
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "teaching-cms"
+version = "0.1.0"
+description = "Offline desktop editor for the clive.ng Teaching page"
+authors = ["clive.ng"]
+edition = "2021"
+
+[lib]
+name = "teaching_cms_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
