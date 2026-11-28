@@ -1,5 +1,5 @@
 (() => {
-  const OWNER='clive-ng', REPO='web', BRANCH='feature/full-site-online-cms';
+  const OWNER='clive-ng', REPO='web', BRANCH='cms-editor-v2';
   const $=id=>document.getElementById(id);
   const frame=$('pageFrame'), tokenField=$('token'), pageSelect=$('pageSelect');
   let token=sessionStorage.getItem('cliveng_cms_token')||'';
@@ -21,19 +21,33 @@
     try{
       const win=frame.contentWindow;
       const doc=frame.contentDocument;
-      if(!win||!doc||!doc.documentElement)throw new Error('Page preview unavailable');
-      win.addEventListener('pointerdown',event=>{
+      if(!win||!doc||!doc.documentElement)throw new Error('The preview document is not accessible.');
+      const isEditable=node=>node&&node.nodeType===1&&node.matches('img,h1,h2,h3,h4,h5,h6,p,a,li,blockquote,figcaption,span,div,section,article');
+      const chooseTarget=event=>{
+        let node=event.target;
+        if(node&&node.nodeType===3)node=node.parentElement;
+        if(!node||!node.closest)return null;
+        let target=node.closest('img,h1,h2,h3,h4,h5,h6,p,a,li,blockquote,figcaption,span');
+        if(!target){
+          let parent=node;
+          while(parent&&parent!==doc.body){
+            if(isEditable(parent)&&parent.children.length<8){target=parent;break}
+            parent=parent.parentElement;
+          }
+        }
+        if(!target||target===doc.body||target===doc.documentElement||target.closest('script,style,nav,button,header,footer,.pagination-dots,.nav-btn'))return null;
+        return target;
+      };
+      const selectElement=event=>{
         if(previewMode)return;
-        const origin=event.target && event.target.nodeType===win.Node.TEXT_NODE ? event.target.parentElement : event.target;
-        const target=origin && origin.closest ? origin.closest('img, h1, h2, h3, h4, h5, p, a, li, blockquote, figcaption, span') : null;
-        if(!target||target===doc.body||target===doc.documentElement||target.closest('script,style,nav,button,header,footer'))return;
-        event.preventDefault();
+        const target=chooseTarget(event);
+        if(!target)return;
         if(selected)selected.style.outline=selected.dataset.cmsOriginalOutline||'';
         selected=target;
-        if(!selected.dataset.cmsOriginalOutline)selected.dataset.cmsOriginalOutline=selected.style.outline||'';
+        selected.dataset.cmsOriginalOutline=selected.style.outline||'';
         selected.style.outline='2px solid #ff6b00';
-        $('selectionLabel').textContent=target.tagName.toLowerCase()+(target.className&&typeof target.className==='string'?'.'+target.className.trim().split(/\\s+/).join('.'):'');
-        $('textEditor').value=target.tagName==='IMG'?'':target.innerText;
+        $('selectionLabel').textContent=target.tagName.toLowerCase()+(typeof target.className==='string'&&target.className.trim()?'.'+target.className.trim().split(/\\s+/).join('.'):'');
+        $('textEditor').value=target.tagName==='IMG'?'':(target.innerText||target.textContent||'');
         $('imageEditor').value=target.tagName==='IMG'?target.getAttribute('src')||'':'';
         $('fontSize').value=target.style.fontSize||'';
         $('textColour').value=target.style.color||'';
@@ -44,12 +58,22 @@
         $('imageEditor').disabled=target.tagName!=='IMG';
         $('editMode').textContent='Editing '+target.tagName.toLowerCase();
         state('Element selected');
+        if(event.type==='click'&&event.target.closest&&event.target.closest('a'))event.preventDefault();
+      };
+      doc.addEventListener('click',selectElement,true);
+      doc.addEventListener('pointerup',selectElement,true);
+      doc.addEventListener('dragstart',event=>{if(!previewMode)event.preventDefault()},true);
+      doc.addEventListener('click',event=>{
+        if(!previewMode&&event.target.closest&&event.target.closest('a'))event.preventDefault();
       },true);
-      state('Preview ready. Click text or an image to select it.');
-    }catch(e){state('Preview could not be connected');say('The preview must be opened from clive.ng on the same domain as the CMS. '+e.message);}
+      state('Editor ready. Click text or an image in the preview.');
+    }catch(e){
+      state('Preview access error');
+      say('The editor cannot access the preview page. Check that it remains on clive.ng. '+e.message);
+    }
   }
   function loadPage(){clearSelection();dirty=false;$('saveBtn').disabled=true;state('Loading preview');frame.src='/'+pageSelect.value+'?cms-preview='+Date.now();}
-  frame.addEventListener('load',()=>{bindFrame();state(token?'Connected':'Preview loaded')});
+  frame.addEventListener('load',()=>{bindFrame();if(token)state('GitHub connected')});
   $('connectBtn').addEventListener('click',async()=>{
     token=tokenField.value.trim();if(!token){say('Enter a GitHub token first.');return}
     state('Checking GitHub access');
