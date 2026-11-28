@@ -1,5 +1,6 @@
 import { open, save } from '@tauri-apps/plugin-dialog';
 import { readTextFile, writeTextFile, readDir, copyFile } from '@tauri-apps/plugin-fs';
+import { convertFileSrc } from '@tauri-apps/api/core';
 
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = 'clive-ng-teaching-cms-v1';
@@ -77,6 +78,8 @@ function renderEditor() {
   $('html-editor').value = slide?.html || '';
   $('current-slide-name').textContent = slide?.label || 'No slide selected';
   $('duplicate-slide').disabled = !hasSlide;
+  $('move-up').disabled = !hasSlide || state.current === 0;
+  $('move-down').disabled = !hasSlide || state.current === state.slides.length - 1;
   $('delete-slide').disabled = !hasSlide || state.slides.length < 2;
   $('save-btn').disabled = !state.siteDir;
   $('export-btn').disabled = !state.siteDir || !hasSlide;
@@ -209,6 +212,14 @@ function duplicateSlide() {
   markDirty();
   renderEditor();
 }
+function moveSlide(direction) {
+  const target = state.current + direction;
+  if (target < 0 || target >= state.slides.length) return;
+  [state.slides[state.current], state.slides[target]] = [state.slides[target], state.slides[state.current]];
+  state.current = target;
+  markDirty();
+  renderEditor();
+}
 function deleteSlide() {
   if (state.slides.length < 2) return;
   if (!confirm('Delete this slide from the local draft? The original website file will not be changed.')) return;
@@ -300,6 +311,8 @@ function restoreDraft() {
 $('connect-btn').addEventListener('click', connectFolder);
 $('add-slide').addEventListener('click', addSlide);
 $('duplicate-slide').addEventListener('click', duplicateSlide);
+$('move-up').addEventListener('click', () => moveSlide(-1));
+$('move-down').addEventListener('click', () => moveSlide(1));
 $('delete-slide').addEventListener('click', deleteSlide);
 $('save-btn').addEventListener('click', saveDraft);
 $('export-btn').addEventListener('click', exportHtml);
