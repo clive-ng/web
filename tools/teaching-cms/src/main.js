@@ -96,7 +96,6 @@ function syncCurrent() {
   $('current-slide-name').textContent = slide.label;
   $('character-count').textContent = slide.html.length.toLocaleString() + ' characters';
   renderSlides();
-  renderPreview();
   markDirty();
 }
 function insertMarkup(markup) {
