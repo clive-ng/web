@@ -39,6 +39,22 @@
       <button id="applyContent" class="button full" disabled>Apply content</button>
     </section>
     <section class="panel">
+      <p class="eyebrow">Upload images</p>
+      <label for="imageFiles">Choose photos</label>
+      <input id="imageFiles" type="file" accept="image/*" multiple>
+      <button id="uploadImages" class="button full">Upload to website</button>
+      <p class="hint">Uploads images into the website images folder. Use JPG, PNG, WebP or GIF. Keep each file under 5 MB.</p>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Create image grid</p>
+      <label for="gridColumns">Columns</label>
+      <select id="gridColumns"><option value="2">2 columns</option><option value="3" selected>3 columns</option><option value="4">4 columns</option></select>
+      <label for="gridGap">Gap (px)</label>
+      <input id="gridGap" type="number" min="0" max="80" value="12">
+      <button id="insertGrid" class="button full">Insert uploaded images as grid</button>
+      <p class="hint">Select a position in the page first. The grid will be inserted after that item, or at the end of the current slide.</p>
+    </section>
+    <section class="panel">
       <p class="eyebrow">Appearance</p>
       <label for="fontSize">Font size</label>
       <input id="fontSize" type="text" placeholder="e.g. 24px" disabled>
