@@ -4,6 +4,7 @@ CMS.registerCustomFormat('raw-html', 'html', {
 });
 CMS.init({
   config: {
+    load_config_file: false,
     backend: { name: 'github', repo: 'clive-ng/web', branch: 'feature/full-site-online-cms', auth_methods: ['token'] },
     media_folder: 'images',
     public_folder: 'images',
