@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f7">
+  <title>Teaching CMS · clive.ng</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="rail">
+      <div class="brand-mark">C.</div>
+      <div class="rail-label">clive.ng</div>
+      <div class="rail-bottom">LOCAL<br>CMS</div>
+    </aside>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">WEBSITE EDITOR / OFFLINE MODE</div>
+          <h1>Teaching <span class="muted">/ CMS</span></h1>
+        </div>
+        <div class="top-actions">
+          <span id="project-status" class="status"><i></i> No website connected</span>
+          <button id="connect-btn" class="button button-dark">Open website folder <span>↗</span></button>
+        </div>
+      </header>
+      <section class="intro-strip">
+        <div>
+          <div class="eyebrow">YOUR WORKSPACE</div>
+          <p id="project-path">Connect your clive.ng website folder to begin editing. Your original files will not be changed until you export.</p>
+        </div>
+        <div class="intro-note"><span class="blue-dot"></span> Changes are saved locally on this computer</div>
+      </section>
+      <div class="workspace">
+        <aside class="pages-panel">
+          <div class="panel-heading">
+            <span>PAGE STRUCTURE</span>
+            <span id="slide-count" class="count">0</span>
+          </div>
+          <div class="page-chip"><span class="page-icon">▤</span><span>Teaching</span><span class="active-mark"></span></div>
+          <div class="section-heading">SLIDES <button id="add-slide" class="icon-button" title="Add slide">＋</button></div>
+          <div id="slide-list" class="slide-list"><div class="empty-small">Connect your website folder to load the slides.</div></div>
+          <div class="panel-foot">
+            <div class="foot-label">SOURCE FILE</div>
+            <code>teaching.html</code>
+            <div class="foot-label assets-label">ASSETS</div>
+            <div class="asset-summary"><span id="asset-count">0 images</span><button id="refresh-assets" class="text-button">Refresh</button></div>
+          </div>
+        </aside>
+        <section class="editor-panel">
+          <div class="editor-toolbar">
+            <div class="editor-title">
+              <span class="eyebrow">CURRENT SLIDE</span>
+              <strong id="current-slide-name">No slide selected</strong>
+            </div>
+            <div class="toolbar-actions">
+              <button id="duplicate-slide" class="button button-light" disabled>Duplicate</button>
+              <button id="delete-slide" class="button button-light danger" disabled>Delete</button>
+              <span class="toolbar-divider"></span>
+              <button id="save-btn" class="button button-light" disabled>Save draft</button>
+              <button id="export-btn" class="button button-blue" disabled>Export HTML ↗</button>
+            </div>
+          </div>
+          <div class="editor-tabs">
+            <button class="tab active" data-tab="content">Content editor</button>
+            <button class="tab" data-tab="preview">Preview</button>
+            <span class="tab-hint" id="draft-state">No draft loaded</span>
+          </div>
+          <div id="content-view" class="content-view">
+            <div class="editor-main">
+              <div class="field-heading">
+                <div><div class="eyebrow">HTML CONTENT</div><h2>Edit this slide</h2></div>
+                <span class="format-label">HTML / SOURCE</span>
+              </div>
+              <p class="helper-copy">The existing page uses custom HTML. This editor preserves its layout and classes, so you can edit the content without changing the site's design system.</p>
+              <textarea id="html-editor" spellcheck="false" placeholder="Select a slide to edit its HTML…" disabled></textarea>
+              <div class="editor-footer">
+                <span>Changes are kept in a local draft until you export.</span>
+                <span id="character-count">0 characters</span>
+              </div>
+            </div>
+            <aside class="insert-panel">
+              <div class="eyebrow">ADD CONTENT</div>
+              <h3>Insert a block</h3>
+              <p>Choose a content type to add it to the current slide.</p>
+              <button class="insert-card" data-insert="paragraph"><span class="insert-symbol">T</span><span><b>Text</b><small>Paragraph or description</small></span><span class="insert-plus">＋</span></button>
+              <button class="insert-card" data-insert="image"><span class="insert-symbol">▧</span><span><b>Image</b><small>Full-width image</small></span><span class="insert-plus">＋</span></button>
+              <button class="insert-card" data-insert="gallery"><span class="insert-symbol">▦</span><span><b>Image gallery</b><small>Three-column image grid</small></span><span class="insert-plus">＋</span></button>
+              <button class="insert-card" data-insert="video"><span class="insert-symbol">▷</span><span><b>Video</b><small>YouTube or Vimeo embed</small></span><span class="insert-plus">＋</span></button>
+              <button class="insert-card" data-insert="embed"><span class="insert-symbol">↗</span><span><b>Interactive embed</b><small>External project or prototype</small></span><span class="insert-plus">＋</span></button>
+              <div class="asset-box">
+                <div class="asset-box-heading"><b>IMAGE LIBRARY</b><button id="add-image-file" class="text-button">＋ Add image</button></div>
+                <input id="asset-search" class="asset-search" type="search" placeholder="Find an image…">
+                <div id="asset-list" class="asset-list"><span class="muted">Connect a website folder to browse images.</span></div>
+              </div>
+            </aside>
+          </div>
+          <div id="preview-view" class="preview-view hidden">
+            <div class="preview-heading"><div><div class="eyebrow">LIVE PREVIEW</div><h2>Current slide</h2></div><span class="format-label">SITE STYLES</span></div>
+            <iframe id="preview-frame" title="Teaching slide preview"></iframe>
+          </div>
+          <footer class="bottom-bar">
+            <span><span class="blue-dot"></span> Local editing environment</span>
+            <span>clive.ng / teaching</span>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
