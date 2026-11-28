@@ -4,10 +4,7 @@
   "version": "0.1.0",
   "identifier": "ng.clive.teaching-cms",
   "build": {
-    "beforeDevCommand": "npm run web:dev",
-    "beforeBuildCommand": "npm run web:build",
-    "devUrl": "http://localhost:1420",
-    "frontendDist": "../dist"
+    "frontendDist": "../"
   },
   "app": {
     "windows": [
@@ -21,13 +18,7 @@
       }
     ],
     "security": {
-      "csp": null,
-      "assetProtocol": {
-        "enable": true,
-        "scope": [
-          "**"
-        ]
-      }
+      "csp": null
     }
   },
   "bundle": {

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 :root{font-family:Montserrat,Arial,sans-serif;color:#171717;background:#f7f7f7;font-synthesis:none;text-rendering:optimizeLegibility;--blue:#0000ff;--line:#e6e6e6;--muted:#858585}
 *{box-sizing:border-box}
 body{margin:0;min-width:960px;min-height:100vh;font-size:12px}

@@ -193,7 +193,7 @@ function renderPreview() {
   const doc = new DOMParser().parseFromString(slide.html, 'text/html');
   const slideNode = doc.querySelector('.slide') || doc.body;
   const previewCss = state.css + '\nhtml,body{height:auto!important;min-height:100%;overflow:auto!important;background:#fff!important}body{margin:0!important}.preview-wrap{padding:24px;max-width:1100px;margin:auto}.slide{min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:0!important}.slide-content{margin:0!important;gap:22px!important}.slide-content p{white-space:normal}.video-container{max-width:100%}';
-  $('preview-frame').srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + previewCss.replace(/<\/style/gi, '<\\/style') + '</style></head><body><div class="preview-wrap">' + slideNode.outerHTML + '</div></body></html>';
+  $('preview-frame').srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="' + convertFileSrc(state.siteDir + '/teaching.html') + '"><style>' + previewCss.replace(/<\/style/gi, '<\\/style') + '</style></head><body><div class="preview-wrap">' + slideNode.outerHTML + '</div></body></html>';
 }
 function addSlide() {
   const markup = '<div class="slide custom-slide"><div class="slide-content"><p>New teaching section</p></div></div>';
