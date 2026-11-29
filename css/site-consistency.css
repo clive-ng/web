@@ -118,3 +118,171 @@ iframe {
   font-size: 12px;
   color: #3300FF;
 }
+
+
+/* Responsive media and layout rules shared by all five pages.
+   Images always retain their intrinsic proportions as the available width changes. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+picture {
+  display: block;
+  width: 100%;
+}
+
+picture img,
+.inside img,
+.w-slide img,
+.slide img,
+.slide-content img,
+.content-area img,
+.pop-image-grid img,
+.project-description-grid img,
+.w-layout-grid img {
+  display: block;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+.inside,
+.slider,
+.w-slider,
+.w-slider-mask,
+.w-slide,
+.app-container,
+.content-area,
+.slider-track,
+.slide,
+.slide-content,
+.project-description-grid,
+.w-layout-grid,
+.pop-image-grid,
+.video-container,
+.w-video,
+.embedly-embed,
+.w-embed-youtubevideo {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.inside,
+.content-area {
+  width: auto;
+}
+
+.w-slider,
+.w-slider-mask,
+.w-slide,
+.slider-track,
+.slide {
+  width: 100%;
+}
+
+.w-slide,
+.slide {
+  flex-shrink: 0;
+}
+
+.pop-image-grid {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.pop-image-grid img {
+  width: 100% !important;
+}
+
+.video-container,
+.w-video,
+.embedly-embed,
+.w-embed-youtubevideo {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.bw-image iframe,
+.video-container iframe,
+.w-video iframe,
+.embedly-embed iframe,
+.w-embed-youtubevideo iframe {
+  max-width: 100% !important;
+}
+
+.bw-image iframe {
+  width: 100% !important;
+}
+
+/* Prevent fixed-width children and grids from forcing horizontal cropping. */
+.inside *,
+.content-area *,
+.slide-content *,
+.project-description-grid *,
+.w-layout-grid * {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .inside,
+  .content-area,
+  .slide-content,
+  .section {
+    max-width: 100%;
+  }
+
+  .inside img,
+  .content-area img,
+  .slide-content img {
+    width: 100%;
+    height: auto !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .inside,
+  .content-area,
+  .slide-content,
+  .section,
+  .content-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .slide-content,
+  .section {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .pop-image-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pagination-dots {
+    right: 16px;
+    gap: 8px;
+  }
+}
