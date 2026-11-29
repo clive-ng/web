@@ -82,6 +82,35 @@ async function render(page){
  const doc=new DOMParser().parseFromString(originalHtml,'text/html');
  // Use the page's public production URL as the asset base, so Webflow CDN and repository-relative images resolve as on the live website.
  const base=doc.createElement('base');base.href=homeUrl;doc.head.insertBefore(base,doc.head.firstChild);
+ const localAssets=[];
+ const assetRoots=new Set(['images/','css/','js/','fonts/','assets/']);
+ const localCandidates=new Set();
+ for(const el of doc.querySelectorAll('[src],[poster],[srcset]')){
+   for(const attr of ['src','poster']){
+     const v=el.getAttribute(attr);if(v&&!/^(https?:|data:|blob:|\/\/|#)/i.test(v))localCandidates.add(v.split('?')[0]);
+   }
+   const ss=el.getAttribute('srcset');
+   if(ss)ss.split(',').forEach(x=>{const u=x.trim().split(/\\s+/)[0];if(u&&!/^(https?:|data:|\/\/)/i.test(u))localCandidates.add(u)});
+ }
+ for(const raw of localCandidates){
+   const clean=decodeURIComponent(raw).replace(/^\\.\\//,'').replace(/^\\//,'');
+   if(![...assetRoots].some(rootPath=>clean.startsWith(rootPath)))continue;
+   try{
+     const parts=clean.split('/');let dir=root;
+     for(const part of parts.slice(0,-1))dir=await dir.getDirectoryHandle(part);
+     const handle=await dir.getFileHandle(parts.at(-1));const file=await handle.getFile();
+     const blobUrl=URL.createObjectURL(file);localAssets.push(blobUrl);
+     for(const el of doc.querySelectorAll('[src],[poster]')){
+       for(const attr of ['src','poster'])if(el.getAttribute(attr)===raw)el.setAttribute(attr,blobUrl);
+     }
+     for(const el of doc.querySelectorAll('[srcset]')){
+       const old=el.getAttribute('srcset');
+       const next=old.split(',').map(x=>{const bits=x.trim().split(/\\s+/);if(bits[0]===raw)bits[0]=blobUrl;return bits.join(' ')}).join(', ');
+       el.setAttribute('srcset',next);
+     }
+   }catch(err){/* A missing optional local asset should not prevent page preview. */}
+ }
+
  // Keep the original stylesheet links intact: the live Webflow stylesheet is essential for the exported pages.
  // For locally linked stylesheets, create inline style blocks from the website folder to avoid file:// restrictions.
  const links=[...doc.querySelectorAll('link[rel="stylesheet"]')];
