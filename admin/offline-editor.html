@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>clive.ng | Offline Visual Editor</title>
+<style>
+:root{--blue:#00f;--line:#e5e5e8;--ink:#171717;--muted:#777}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f6f8;color:var(--ink)}
+button{font:inherit;border:1px solid #ddd;background:white;border-radius:7px;padding:8px 11px;cursor:pointer;color:#222}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.4;cursor:not-allowed}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{font-weight:650}.brand span{color:var(--blue)}.right,.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#status,.muted{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr);min-height:calc(100vh - 58px)}
+aside{background:white;border-right:1px solid var(--line);padding:17px 11px}
+aside h3{font-size:12px;margin:0 0 12px;font-weight:650}
+#pages{display:grid;gap:5px}#pages button{text-align:left;border-color:transparent;background:transparent}#pages button.active{background:#f0f0ff;border-color:#dadaff;color:var(--blue)}
+main{min-width:0;padding:18px}.intro{display:flex;justify-content:space-between;gap:15px;align-items:start;margin-bottom:10px}h1{font-size:19px;margin:0 0 3px;font-weight:600}
+.notice{font-size:12px;background:#f0f0ff;padding:9px 11px;border-radius:7px;margin-bottom:10px}
+.toolbar{margin-bottom:10px}
+.preview-shell{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.preview-head{height:37px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+#viewport{width:100%;height:calc(100vh - 195px);min-height:520px;border:0;display:block;background:#fff}
+.foot{font-size:11px;color:#777;margin-top:9px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}#pages{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:10px}header{padding:0 9px}#viewport{height:70vh;min-height:430px}#status{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">clive.ng <span>/ offline visual editor</span></div><div class="right"><span id="status">Open your website folder to begin</span><button id="open" class="primary">Open website folder</button><button id="save" disabled>Save changes</button></div></header>
+<div class="layout"><aside><h3>Website pages</h3><div id="pages"><span class="muted">No folder selected</span></div></aside>
+<main><div class="intro"><div><h1 id="pageTitle">Website editor</h1><div class="muted" id="pagePath">The page preview will use your actual website HTML, CSS and assets.</div></div><div class="muted" id="dirty">No unsaved changes</div></div>
+<div class="notice">This editor loads the original page and its stylesheets. Double-click text to edit. Click an image to select it, then replace it. Add or remove content and move selected elements. Save writes the edited HTML and uploaded images to your local website folder.</div>
+<div class="toolbar"><button id="addText" disabled>＋ Text</button><button id="addImage" disabled>＋ Image</button><button id="moveUp" disabled>↑ Move up</button><button id="moveDown" disabled>↓ Move down</button><button id="delete" disabled>Delete</button><button id="spacing" disabled>Apply 30px spacing</button><button id="reload" disabled>Reload page</button></div>
+<section class="preview-shell"><div class="preview-head"><strong id="previewName">Website preview</strong><span class="muted">Original page appearance</span></div><iframe id="viewport" title="Original website preview"></iframe></section>
+<div class="foot">Requires Chrome or Edge with local folder access. Select the root of your website folder. This editor changes local files only. Back up your folder before editing.</div></main></div>
+<input id="imagePicker" type="file" accept="image/*" hidden>
+<script>
+(()=> {
+'use strict';
+const pageFiles=['index.html','research.html','design.html','teaching.html','playground.html'];
+const labels={'index.html':'Home','research.html':'Research','design.html':'Design','teaching.html':'Teaching','playground.html':'Playground'};
+const $=id=>document.getElementById(id);
+let root=null,currentFile='',originalHtml='',dirty=false,selectedPath='',selectedTag='';
+const frame=$('viewport');
+const status=t=>$('status').textContent=t;
+const setDirty=v=>{dirty=v;$('dirty').textContent=v?'Unsaved changes':'No unsaved changes';$('save').disabled=!v;status(v?'Unsaved local changes':'Loaded '+currentFile)};
+function setTools(on){['addText','addImage','moveUp','moveDown','delete','spacing','reload'].forEach(id=>$(id).disabled=!on)}
+function pathFor(el){const bits=[];while(el&&el!==el.ownerDocument.body){let n=0,p=el.previousElementSibling;while(p){if(p.tagName===el.tagName)n++;p=p.previousElementSibling}bits.unshift(el.tagName.toLowerCase()+':'+n);el=el.parentElement}return bits.join('/')}
+function selectedElement(){try{return frame.contentWindow.__cliveEditor.getSelected()}catch(e){return null}}
+function updateButtons(){const el=selectedElement();const can=!!el;$('delete').disabled=!can;$('moveUp').disabled=!can;$('moveDown').disabled=!can}
+function editorInjection(){return `<style id="clive-editor-overlay">[data-clive-selected="1"]{outline:2px solid #00f!important;outline-offset:2px!important;cursor:pointer!important}[data-clive-editing="1"]{outline:2px solid #9999ff!important;outline-offset:2px!important}</style>
+<script>
+(()=> {
+let chosen=null, editing=null;
+function path(el){let a=[];while(el&&el!==document.body){let i=0,p=el.previousElementSibling;while(p){if(p.tagName===el.tagName)i++;p=p.previousElementSibling}a.unshift(el.tagName.toLowerCase()+':'+i);el=el.parentElement}return a.join('/')}
+function fromPath(s){let el=document.body;for(const part of (s||'').split('/')){if(!part)continue;const [tag,n]=part.split(':');el=[...el.children].filter(x=>x.tagName.toLowerCase()===tag)[+n];if(!el)return null}return el}
+function clear(){if(chosen)chosen.removeAttribute('data-clive-selected');chosen=null}
+function send(type,el){parent.postMessage({cliveEditor:1,type,path:el?path(el):'',tag:el?.tagName||''},'*')}
+document.addEventListener('click',e=>{const el=e.target.closest('img,video,iframe,p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,section,article,div,span');if(!el||el===document.body)return; if(e.target.closest('a')&&el.tagName!=='IMG')e.preventDefault();e.stopPropagation();clear();chosen=el;el.setAttribute('data-clive-selected','1');send('select',el)},true);
+document.addEventListener('dblclick',e=>{const el=e.target.closest('p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,span,a');if(!el)return;e.preventDefault();e.stopPropagation();if(editing)editing.removeAttribute('data-clive-editing');editing=el;el.setAttribute('contenteditable','true');el.setAttribute('data-clive-editing','1');el.focus();send('edit',el)},true);
+document.addEventListener('input',()=>send('change',editing));
+window.__cliveEditor={
+ getSelected:()=>chosen?path(chosen):'',
+ getElement:fromPath,
+ addText:()=>{const p=document.createElement('p');p.textContent='Write your text here.';p.style.margin='0 0 30px';(document.querySelector('main')||document.querySelector('.slide-content')||document.body).append(p);clear();chosen=p;p.setAttribute('data-clive-selected','1');p.contentEditable='true';p.focus();send('edit',p)},
+ addImage:src=>{const img=document.createElement('img');img.src=src;img.alt='';img.style.maxWidth='100%';img.style.display='block';img.style.marginBottom='30px';(document.querySelector('main')||document.querySelector('.slide-content')||document.body).append(img);clear();chosen=img;img.setAttribute('data-clive-selected','1');send('select',img)},
+ remove:()=>{if(chosen){chosen.remove();chosen=null;send('change',null)}},
+ move:d=>{if(!chosen)return;const s=d<0?chosen.previousElementSibling:chosen.nextElementSibling;if(!s)return;if(d<0)chosen.parentNode.insertBefore(chosen,s);else chosen.parentNode.insertBefore(s,chosen);send('change',chosen)},
+ spacing:()=>{const root=document.querySelector('.slide-content')||document.querySelector('main')||document.querySelector('.content-area')||document.body;[...root.children].forEach(el=>{if(!['SCRIPT','STYLE'].includes(el.tagName)){el.style.marginTop='0';el.style.marginBottom='30px'}});send('change',root)},
+ replaceImage:src=>{if(chosen&&chosen.tagName==='IMG'){chosen.setAttribute('src',src);chosen.removeAttribute('srcset');send('change',chosen)}},
+ serialise:()=>{document.querySelectorAll('[data-clive-selected],[data-clive-editing]').forEach(el=>{el.removeAttribute('data-clive-selected');el.removeAttribute('data-clive-editing')});document.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));document.getElementById('clive-editor-overlay')?.remove();return document.documentElement.outerHTML}
+};
+})();
+<\/script>`}
+function safeBase(page){return new URL(page,'https://offline.clive.ng/').href.replace(/[^/]*$/,'')}
+async function getOptionalFile(path){try{const parts=path.split('/').filter(Boolean);let dir=root;for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);const f=await dir.getFileHandle(parts.at(-1));return await(await f.getFile()).text()}catch(e){return null}}
+async function render(page){
+ if(dirty&&!confirm('Discard unsaved changes and open another page?'))return;
+ currentFile=page;
+ const h=await root.getFileHandle(page);originalHtml=await(await h.getFile()).text();
+ const doc=new DOMParser().parseFromString(originalHtml,'text/html');
+ // Keep all original link and script elements. The base makes relative image, CSS and JS paths resolve from the selected page.
+ const base=doc.createElement('base');base.href=safeBase(page);doc.head.insertBefore(base,doc.head.firstChild);
+ // The real website CSS is linked from the page itself. Local stylesheets are loaded from the selected folder as blobs for offline viewing.
+ const links=[...doc.querySelectorAll('link[rel="stylesheet"]')];
+ for(const link of links){
+   const href=link.getAttribute('href')||'';
+   if(!href||/^(https?:)?\/\//i.test(href))continue;
+   const path=decodeURIComponent(href.split('?')[0]).replace(/^\.\//,'').replace(/^\//,'');
+   const css=await getOptionalFile(path);
+   if(css!==null){const blob=new Blob([css],{type:'text/css'});link.href=URL.createObjectURL(blob);link.removeAttribute('integrity');link.removeAttribute('crossorigin')}
+ }
+ const injected=doc.createElement('div');injected.innerHTML=editorInjection();while(injected.firstChild)doc.body.appendChild(injected.firstChild);
+ const serial='<!doctype html>\n'+doc.documentElement.outerHTML;
+ frame.srcdoc=serial;
+ $('pageTitle').textContent=labels[page];$('pagePath').textContent=page+' · original page HTML, stylesheets and assets';$('previewName').textContent=labels[page]+' · original layout';
+ $('pages').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ setTools(true);setDirty(false);status('Loaded '+page);
+}
+$('open').addEventListener('click',async()=>{
+ if(!window.showDirectoryPicker){alert('Use Google Chrome or Microsoft Edge on a desktop to open a local website folder.');return}
+ try{root=await window.showDirectoryPicker({mode:'readwrite'});const available=[];for(const f of pageFiles){try{await root.getFileHandle(f);available.push(f)}catch(e){}}
+ if(!available.length)throw new Error('No website HTML pages were found. Select the folder containing index.html.');
+ $('pages').innerHTML='';available.forEach(f=>{const b=document.createElement('button');b.textContent=labels[f];b.dataset.page=f;b.addEventListener('click',()=>render(f));$('pages').appendChild(b)});
+ await render(available[0]);
+ }catch(e){if(e.name!=='AbortError')alert(e.message)}
+});
+window.addEventListener('message',e=>{const d=e.data;if(!d||!d.cliveEditor)return;if(['select','edit'].includes(d.type)){selectedPath=d.path;selectedTag=d.tag;updateButtons()}if(d.type==='edit'||d.type==='change')setDirty(true)});
+$('addText').onclick=()=>{frame.contentWindow.__cliveEditor.addText();setDirty(true)};
+$('addImage').onclick=()=>{if(selectedPath){$('imagePicker').click()}else alert('Select an image first to replace it, or use Text to add content.');};
+$('imagePicker').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const dir=await root.getDirectoryHandle('images',{create:true});const name=file.name.replace(/[^\w.-]/g,'_');const handle=await dir.getFileHandle(name,{create:true});const w=await handle.createWritable();await w.write(file);await w.close();const url='images/'+name;
+ frame.contentWindow.__cliveEditor.replaceImage(url);setDirty(true)
+ }catch(err){alert('Could not save image: '+err.message)}e.target.value='';
+});
+$('delete').onclick=()=>{if(confirm('Delete the selected element?')){frame.contentWindow.__cliveEditor.remove();setDirty(true);updateButtons()}};
+$('moveUp').onclick=()=>{frame.contentWindow.__cliveEditor.move(-1);setDirty(true)};
+$('moveDown').onclick=()=>{frame.contentWindow.__cliveEditor.move(1);setDirty(true)};
+$('spacing').onclick=()=>{frame.contentWindow.__cliveEditor.spacing();setDirty(true)};
+$('reload').onclick=()=>render(currentFile);
+$('save').onclick=async()=>{
+ try{
+  const output=frame.contentWindow.__cliveEditor.serialise();
+  const edited=new DOMParser().parseFromString(output,'text/html');
+  // Preserve the source head (CSS links, scripts, metadata) and save only the edited body.
+  const original=new DOMParser().parseFromString(originalHtml,'text/html');
+  original.body.innerHTML=edited.body.innerHTML;
+  const out='<!doctype html>\n'+original.documentElement.outerHTML;
+  const handle=await root.getFileHandle(currentFile);const writer=await handle.createWritable();await writer.write(out);await writer.close();
+  originalHtml=out;setDirty(false);status('Saved '+currentFile);
+ }catch(err){alert('Save failed: '+err.message)}
+};
+setTools(false);
+})();
+</script>
+</body></html>
