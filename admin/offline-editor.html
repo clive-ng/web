@@ -77,9 +77,11 @@ async function render(page){
  if(dirty&&!confirm('Discard unsaved changes and open another page?'))return;
  currentFile=page;
  const h=await root.getFileHandle(page);originalHtml=await(await h.getFile()).text();
+ const homeUrl='https://clive.ng/'+page;
+
  const doc=new DOMParser().parseFromString(originalHtml,'text/html');
  // Use the page's public production URL as the asset base, so Webflow CDN and repository-relative images resolve as on the live website.
- const base=doc.createElement('base');base.href='https://clive.ng/'+page;doc.head.insertBefore(base,doc.head.firstChild);
+ const base=doc.createElement('base');base.href=homeUrl;doc.head.insertBefore(base,doc.head.firstChild);
  // Keep the original stylesheet links intact: the live Webflow stylesheet is essential for the exported pages.
  // For locally linked stylesheets, create inline style blocks from the website folder to avoid file:// restrictions.
  const links=[...doc.querySelectorAll('link[rel="stylesheet"]')];
