@@ -528,3 +528,45 @@ cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
     transform: rotate(360deg);
   }
 }
+
+/* Consistent 30px spacing and no top margins across the Teaching page */
+* {
+  margin-top: 0 !important;
+}
+
+p {
+  margin-bottom: 0;
+}
+
+h6 {
+  margin-top: 0;
+}
+
+.content-wrapper {
+  padding: 30px;
+}
+
+.top-content,
+.bottom-content {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.section,
+.slide-content {
+  margin: 0 30px 30px;
+  gap: 30px;
+}
+
+.pop-image-grid {
+  gap: 30px;
+}
+
+.sidebar {
+  padding: 30px;
+}
+
+.pagination-dots {
+  gap: 30px;
+}
+
