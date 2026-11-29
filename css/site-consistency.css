@@ -44,16 +44,18 @@ a {
 
 /* One consistent blue loading mark across all pages. */
 .loader-svg,
-.custom-loader {
+.custom-loader,
+.button-spinner {
+  display: block;
   width: 18px !important;
   height: 18px !important;
   min-width: 18px;
   min-height: 18px;
+  border-radius: 50% !important;
+  overflow: hidden;
   background-color: var(--site-blue);
-}
-
-.custom-loader {
-  border-radius: 50%;
+  background-size: 100% 100%;
+  object-fit: contain;
 }
 
 .white-dot {
