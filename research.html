@@ -95,31 +95,30 @@
 
 <style> .w-webflow-badge { display: none !important; } </style>
 
-<div class="loader-wrapper">
-  <div class="loader-content">
-    <div class="loader-svg"></div>
-    <div id="loader-percent">0%</div>
+<div id="loader-wrapper">
+  <div class="custom-loader">
+    <div class="white-dot"></div>
   </div>
+  <div id="loading-text">0%</div>
 </div>
 
 <script>
-  /* LOADER LOGIC */
-  (function () {
-    window.addEventListener('load', function () {
-      const percentEl = document.getElementById('loader-percent');
-      const wrapper = document.querySelector('.loader-wrapper');
-      let count = 0;
-      const interval = setInterval(() => {
-        count += Math.floor(Math.random() * 15) + 5;
-        if (count >= 100) {
-          count = 100;
-          clearInterval(interval);
-          setTimeout(() => { wrapper.classList.add('loader-hidden'); }, 300);
-        }
-        percentEl.innerText = count + '%';
-      }, 50);
-    });
-  })();
+  /* LOADER LOGIC: matched to teaching.html */
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('loader-wrapper');
+    const text = document.getElementById('loading-text');
+    let percent = 0;
+    const interval = setInterval(() => {
+      percent += 1;
+      text.innerText = percent + "%";
+      if (percent >= 100) {
+        clearInterval(interval);
+        loader.style.opacity = '0';
+        loader.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => loader.style.display = 'none', 500);
+      }
+    }, 20);
+  });
 
   /* NEON BUTTON POPUP */
   document.getElementById('neon-btn')?.addEventListener('click', function (e) {
