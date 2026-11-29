@@ -570,3 +570,16 @@ h6 {
   gap: 30px;
 }
 
+/* Remove the top offset from the Teaching slide viewport */
+.content-area,
+.slider-track,
+.slide {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.slide-content {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
