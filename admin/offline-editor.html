@@ -78,20 +78,24 @@ async function render(page){
  currentFile=page;
  const h=await root.getFileHandle(page);originalHtml=await(await h.getFile()).text();
  const doc=new DOMParser().parseFromString(originalHtml,'text/html');
- // Keep all original link and script elements. The base makes relative image, CSS and JS paths resolve from the selected page.
- const base=doc.createElement('base');base.href=safeBase(page);doc.head.insertBefore(base,doc.head.firstChild);
- // The real website CSS is linked from the page itself. Local stylesheets are loaded from the selected folder as blobs for offline viewing.
+ // Use the page's public production URL as the asset base, so Webflow CDN and repository-relative images resolve as on the live website.
+ const base=doc.createElement('base');base.href='https://clive.ng/'+page;doc.head.insertBefore(base,doc.head.firstChild);
+ // Keep the original stylesheet links intact: the live Webflow stylesheet is essential for the exported pages.
+ // For locally linked stylesheets, create inline style blocks from the website folder to avoid file:// restrictions.
  const links=[...doc.querySelectorAll('link[rel="stylesheet"]')];
  for(const link of links){
    const href=link.getAttribute('href')||'';
    if(!href||/^(https?:)?\/\//i.test(href))continue;
    const path=decodeURIComponent(href.split('?')[0]).replace(/^\.\//,'').replace(/^\//,'');
    const css=await getOptionalFile(path);
-   if(css!==null){const blob=new Blob([css],{type:'text/css'});link.href=URL.createObjectURL(blob);link.removeAttribute('integrity');link.removeAttribute('crossorigin')}
+   if(css!==null){const style=doc.createElement('style');style.textContent=css;link.replaceWith(style)}
  }
+ // Prevent loaders from obscuring the editor preview; preserve the page's underlying design.
+ const overlay=doc.createElement('style');
+ overlay.textContent='html,body{overflow:auto!important;height:auto!important;min-height:100%!important}#loader-wrapper,.loader-wrapper{display:none!important;opacity:0!important;pointer-events:none!important}.content-area{max-height:none}';
+ doc.head.appendChild(overlay);
  const injected=doc.createElement('div');injected.innerHTML=editorInjection();while(injected.firstChild)doc.body.appendChild(injected.firstChild);
- const serial='<!doctype html>\n'+doc.documentElement.outerHTML;
- frame.srcdoc=serial;
+ const serial='<!doctype html>\\n'+doc.documentElement.outerHTML;
  $('pageTitle').textContent=labels[page];$('pagePath').textContent=page+' · original page HTML, stylesheets and assets';$('previewName').textContent=labels[page]+' · original layout';
  $('pages').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  setTools(true);setDirty(false);status('Loaded '+page);
