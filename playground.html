@@ -10,7 +10,134 @@
   <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
 
   <!-- SVG Filter Definition -->
-  </head><body><svg style="display: none;">
+  <style id="clive-curtain-style">
+    .curtain-section {
+      position: relative !important;
+      width: 100% !important;
+      min-height: 100vh !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      overflow-x: clip !important;
+      z-index: 1 !important;
+    }
+    .curtain-section .curtain-stage {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100vh !important;
+      overflow: hidden !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
+      margin: 0 !important;
+    }
+    .curtain-section .curtain-stage img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100vh !important;
+      object-fit: cover !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      display: block !important;
+    }
+    .curtain-section .curtain-stage iframe {
+      position: absolute !important;
+      top: 50% !important;
+      left: 50% !important;
+      width: 177.78vh !important;
+      min-width: 100% !important;
+      height: 56.25vw !important;
+      min-height: 100vh !important;
+      transform: translate(-50%, -50%) !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+    }
+    .curtain-section .curtain-overlay-caption {
+      position: absolute !important;
+      top: 30px !important;
+      left: 30px !important;
+      bottom: auto !important;
+      z-index: 3 !important;
+      max-width: min(560px, calc(100% - 60px)) !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      color: #0000ff !important;
+      font-family: 'Montserrat', sans-serif !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    .curtain-section .curtain-reveal-content {
+      position: relative !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 30px !important;
+    }
+    .curtain-section .curtain-reveal-content > img,
+    .curtain-section .curtain-reveal-content > .media-30px {
+      width: calc(100% - 92px) !important;
+      max-width: calc(100% - 92px) !important;
+      margin: 30px 46px 0 !important;
+      border-radius: 20px !important;
+      display: block !important;
+    }
+    .curtain-section .curtain-reveal-content > .video-container {
+      width: calc(100% - 92px) !important;
+      max-width: calc(100% - 92px) !important;
+      margin: 30px 46px 0 !important;
+      border-radius: 20px !important;
+      display: block !important;
+    }
+    .project-description-grid,
+    .interactive-grid,
+    .pop-image-grid,
+    .w-layout-grid,
+    .w-layout-grid.grid,
+    .w-layout-grid.grid.pop-image-grid,
+    .curtain-section .curtain-reveal-content > .w-layout-grid,
+    .curtain-section .curtain-reveal-content > .w-layout-grid.grid,
+    .curtain-section .curtain-reveal-content > .pop-image-grid {
+      width: calc(100% - 92px) !important;
+      max-width: calc(100% - 92px) !important;
+      margin: 0 46px 30px !important;
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 30px !important;
+      row-gap: 30px !important;
+      column-gap: 30px !important;
+      grid-row-gap: 30px !important;
+      grid-column-gap: 30px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    @media (max-width: 767px) {
+      .project-description-grid,
+      .interactive-grid,
+      .pop-image-grid,
+      .w-layout-grid,
+      .w-layout-grid.grid,
+      .w-layout-grid.grid.pop-image-grid,
+      .curtain-section .curtain-reveal-content > .w-layout-grid,
+      .curtain-section .curtain-reveal-content > .w-layout-grid.grid,
+      .curtain-section .curtain-reveal-content > .pop-image-grid {
+        grid-template-columns: 1fr !important;
+        gap: 30px !important;
+        row-gap: 30px !important;
+        column-gap: 30px !important;
+      }
+    }
+    .curtain-section .curtain-reveal-content > img { height: auto !important; }
+    .curtain-section .curtain-reveal-content > .video-container {
+      aspect-ratio: 16 / 9 !important;
+      overflow: hidden !important;
+    }
+  </style></head><body><svg style="display: none;">
     <filter id="blue-duotone">
       <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0
                                          0.33 0.33 0.33 0 0
@@ -181,10 +308,10 @@
 
 
 
-        <div class="left-arrow w-slider-arrow-left"><img src="images/btn.svg" loading="lazy" width="18" height="18" alt=""></div>
-        <div class="right-arrow w-slider-arrow-right"><img src="images/btn.svg" loading="lazy" width="18" height="18" alt=""></div>
+        <div class="left-arrow w-slider-arrow-left"><img src="images/btn.svg" loading="lazy" width="18" height="18" alt="" style="margin-bottom: 0px;"></div>
+        <div class="right-arrow w-slider-arrow-right"><img src="images/btn.svg" loading="lazy" width="18" height="18" alt="" style="margin-bottom: 0px;"></div>
 
-      <div class="slide gemi"><div class="bodytext" style="color: rgb(0, 0, 255); font-family: Montserrat, sans-serif;"><br></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/MR3_1K1ymBQ?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/Lb63AdYZypM?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/Wp5pKkvLeBM?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/XXAlIVtZ3H8?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div></div><div class="slide gemi"><div class="bodytext" style="color: rgb(0, 0, 255); font-family: Montserrat, sans-serif;"><br></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/vyx1i8DAA8E?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/IfDLfmcmOR0?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/detdfFZ8-ew?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/BL6qP--o6X0?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/iBaseLb6szs?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width: calc(100% - 60px); max-width: calc(100% - 60px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; margin: 30px;"><iframe src="https://www.youtube.com/embed/GgcSYm6jj00?rel=0&amp;autoplay=0" style="width: 100%; height: 100%; border: 0px; margin: 0px;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div></div></div>
+      <div class="slide gemi curtain-section" data-curtain-section="true" style="position: relative; width: 100%; max-width: 100%; min-height: 100vh; margin: 0px; overflow-x: clip; z-index: 1;"><div class="curtain-stage" style="position:relative;width:100%;max-width:100%;height:100vh;overflow:hidden;margin:0;"><iframe src="https://www.youtube.com/embed/XXAlIVtZ3H8?rel=0&amp;autoplay=0&amp;playsinline=1" style="position:absolute;top:50%;left:50%;width:177.78vh;min-width:100%;height:56.25vw;min-height:100vh;transform:translate(-50%,-50%);border:0;margin:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="Curtain YouTube video"></iframe></div><div class="curtain-reveal-content"><div class="video-container" style="width:calc(100% - 92px);max-width:calc(100% - 92px);aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin:30px 46px 0;"><iframe src="https://www.youtube.com/embed/GAh6bVg_-L4?rel=0&amp;autoplay=0" style="width:100%;height:100%;border:0;margin:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width:calc(100% - 92px);max-width:calc(100% - 92px);aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin:30px 46px 0;"><iframe src="https://www.youtube.com/embed/y_dQMfCj0s4?rel=0&amp;autoplay=0" style="width:100%;height:100%;border:0;margin:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width:calc(100% - 92px);max-width:calc(100% - 92px);aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin:30px 46px 0;"><iframe src="https://www.youtube.com/embed/sIoGJHr8Uvs?rel=0&amp;autoplay=0" style="width:100%;height:100%;border:0;margin:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div></div></div><div class="slide gemi curtain-section" data-curtain-section="true" style="position: relative; width: 100%; max-width: 100%; min-height: 100vh; margin: 0px; overflow-x: clip; z-index: 1;"><div class="curtain-stage" data-bg-src="images/IMG_9718.jpeg" style="position: relative; width: 100%; max-width: 100%; height: 100vh; overflow: hidden; margin: 0px; background-image: url(&quot;images/IMG_9718.jpeg&quot;); background-size: cover; background-position: center center; background-repeat: no-repeat;"><div class="curtain-overlay-caption bodytext" style="color: rgb(0, 0, 255); top: 30px; left: 30px; bottom: auto; background: transparent; backdrop-filter: none; padding: 0px; border-radius: 0px; font-family: Montserrat, sans-serif; max-width: min(560px, 100% - 60px);">MA Show 2026</div></div><div class="curtain-reveal-content"><img src="images/IMG_1_Victoria_Ezike.png" class="media-30px" style="width: calc(100% - 92px); max-width: calc(100% - 92px); margin: 30px 46px 0px; padding-left: 0px; padding-right: 0px;" loading="lazy" alt=""><div class="w-layout-grid grid pop-image-grid" style="display: grid !important; gap: 30px !important; width: calc(100% - 92px) !important; max-width: calc(100% - 92px) !important; margin: 0px 46px 30px !important; padding: 0px !important; border: 0px !important; box-shadow: none !important;"><a href="#" class="linkblock" style="width: 100% !important; max-width: 100% !important; margin: 0px !important; padding: 0px !important; border: 0px !important; box-shadow: none !important;"><img src="images/IMG_9704.jpeg" class="blue-image" loading="lazy" alt=""><div class="bodytext-5" style="color: rgb(0, 0, 255); font-family: Montserrat, sans-serif;">margin</div></a><a href="#" class="linkblock" style="width: 100% !important; max-width: 100% !important; margin: 0px !important; padding: 0px !important; border: 0px !important; box-shadow: none !important;"><img src="images/IMG_9708.jpeg" class="blue-image" loading="lazy" alt=""><div class="bodytext-5" style="color: rgb(0, 0, 255); font-family: Montserrat, sans-serif;">looking good</div></a><a href="#" class="linkblock" style="width: 100% !important; max-width: 100% !important; margin: 0px !important; padding: 0px !important; border: 0px !important; box-shadow: none !important;"><img src="images/IMG_9696.jpeg" class="blue-image" loading="lazy" alt=""><div class="bodytext-5" style="color: rgb(0, 0, 255); font-family: Montserrat, sans-serif;">Image caption</div></a><a href="#" class="linkblock" style="width: 100% !important; max-width: 100% !important; margin: 0px !important; padding: 0px !important; border: 0px !important; box-shadow: none !important;"><img src="images/IMG_9694.jpeg" class="blue-image" loading="lazy" alt=""><div class="bodytext-5" style="color: rgb(0, 0, 255); font-family: Montserrat, sans-serif;">Image caption</div></a><a href="#" class="linkblock" style="width: 100% !important; max-width: 100% !important; margin: 0px !important; padding: 0px !important; border: 0px !important; box-shadow: none !important;"><img src="images/IMG_9692.jpeg" class="blue-image" loading="lazy" alt=""><div class="bodytext-5" style="color: rgb(0, 0, 255); font-family: Montserrat, sans-serif;">Image caption</div></a><a href="#" class="linkblock" style="width: 100% !important; max-width: 100% !important; margin: 0px !important; padding: 0px !important; border: 0px !important; box-shadow: none !important;"><img src="images/IMG_9693.jpeg" class="blue-image" loading="lazy" alt=""><div class="bodytext-5" style="color: rgb(0, 0, 255); font-family: Montserrat, sans-serif;">Image caption</div></a></div></div></div><div class="slide gemi curtain-section" data-curtain-section="true" style="position: relative; width: 100%; max-width: 100%; min-height: 100vh; margin: 0px; overflow-x: clip; z-index: 1;"><div class="curtain-stage" style="position:relative;width:100%;max-width:100%;height:100vh;overflow:hidden;margin:0;"><iframe src="https://www.youtube.com/embed/IfDLfmcmOR0?rel=0&amp;autoplay=0&amp;playsinline=1" style="position:absolute;top:50%;left:50%;width:177.78vh;min-width:100%;height:56.25vw;min-height:100vh;transform:translate(-50%,-50%);border:0;margin:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="Curtain YouTube video"></iframe></div><div class="curtain-reveal-content"><div class="video-container" style="width:calc(100% - 92px);max-width:calc(100% - 92px);aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin:30px 46px 0;"><iframe src="https://www.youtube.com/embed/zE6L3i0hK_A?rel=0&amp;autoplay=0" style="width:100%;height:100%;border:0;margin:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width:calc(100% - 92px);max-width:calc(100% - 92px);aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin:30px 46px 0;"><iframe src="https://www.youtube.com/embed/BL6qP--o6X0?rel=0&amp;autoplay=0" style="width:100%;height:100%;border:0;margin:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div><div class="video-container" style="width:calc(100% - 92px);max-width:calc(100% - 92px);aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin:30px 46px 0;"><iframe src="https://www.youtube.com/embed/GgcSYm6jj00?rel=0&amp;autoplay=0" style="width:100%;height:100%;border:0;margin:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="YouTube video"></iframe></div></div></div></div>
 
   </main></div>
 
